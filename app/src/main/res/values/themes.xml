@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#2A2238</color>
+    <style name="Theme.KuryeGuvercin" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#E8673C</item>
+        <item name="colorPrimaryDark">#2A2238</item>
+        <item name="colorAccent">#FFC93C</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">#2A2238</item>
+        <item name="android:navigationBarColor">#2A2238</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
