@@ -34,6 +34,8 @@ Topladığın pullarla Postacı Kasketi, Güneş Gözlüğü, Fes, Ressam Beresi
 
 Oyun ücretsizdir ve reklam içerir.
 
+⭐ 1 kez satın al, tüm reklamlar kalıcı olarak kapansın. Abonelik yok.
+
 ## en-US
 **Title:** Courier Pigeon: Mail Toss
 **Short:** Toss letters into open windows before they slam shut! Mind the cats & wind.
@@ -49,6 +51,8 @@ The fastest mail carrier on the street is a pigeon! Windows open and close all o
 • Turkish and English, playable offline
 
 The game is free and contains ads.
+
+⭐ Buy once and turn off all ads for good. No subscription.
 
 ## Release notes 1.0.0
 tr-TR: İlk sürüm: sonsuz bölüm, 6 semt, kediler, rüzgâr, çamaşır ipleri, şapka ve tüy mağazası.

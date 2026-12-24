@@ -38,8 +38,8 @@ android {
         applicationId 'com.maximasoft.kuryeguvercin'
         minSdk 26
         targetSdk 36
-        versionCode 1
-        versionName '1.0.0'
+        versionCode 2
+        versionName '1.1.0'
     }
 
     signingConfigs {
@@ -55,6 +55,7 @@ android {
 
     buildTypes {
         debug {
+            applicationIdSuffix '.dev'
             manifestPlaceholders = [admobAppId: TEST_APP]
             buildConfigField 'String', 'AD_BANNER', "\"${TEST_BANNER}\""
             buildConfigField 'String', 'AD_INTERSTITIAL', "\"${TEST_INTER}\""
@@ -89,6 +90,8 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.webkit:webkit:1.12.1'
     implementation 'com.google.android.gms:play-services-ads:24.4.0'
+    // one-time "buy once, all ads off" purchase
+    implementation 'com.android.billingclient:billing:8.0.0'
     implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
     // newer WorkManager/Room than the one Google Mobile Ads pulls in (fixes release-build crash)
     implementation 'androidx.work:work-runtime:2.10.0'

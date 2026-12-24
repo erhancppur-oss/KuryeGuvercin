@@ -556,13 +556,6 @@ function attractUpdate(dt) {
 }
 
 /* ---------------- rendering ---------------- */
-let CLOUD = null;
-function cloudSprite() {
-  const { c, g } = makeLayer(120, 60);
-  g.fillStyle = '#ffffff';
-  [[30, 38, 18], [52, 28, 22], [76, 34, 18], [92, 42, 13], [56, 44, 16]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); });
-  return c;
-}
 
 function render() {
   const t = G.t;
@@ -705,21 +698,6 @@ function drawTutorial() {
   ctx.strokeText(msg, LAY.cx, ty); ctx.fillText(msg, LAY.cx, ty);
 }
 
-/** Cartoon pointing hand; its fingertip is at (x, y). */
-function drawHand(g, x, y, pressed) {
-  g.save(); g.translate(x, y); g.rotate(-0.25); g.scale(pressed ? 0.95 : 1, pressed ? 0.95 : 1);
-  g.fillStyle = '#ffffff'; g.strokeStyle = '#2a2238'; g.lineWidth = 2.5; g.lineJoin = 'round';
-  g.beginPath();
-  g.moveTo(-5, 2); g.lineTo(-5, 26); // index finger
-  g.quadraticCurveTo(-5, 34, -12, 34); g.quadraticCurveTo(-20, 32, -18, 40); // thumb
-  g.quadraticCurveTo(-12, 56, 4, 60); g.lineTo(18, 60);
-  g.quadraticCurveTo(24, 50, 22, 38); g.lineTo(22, 30); g.quadraticCurveTo(16, 26, 13, 30);
-  g.quadraticCurveTo(9, 25, 5, 28); g.lineTo(5, 2); g.quadraticCurveTo(0, -5, -5, 2);
-  g.closePath(); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(5, 30); g.lineTo(5, 38); g.moveTo(13, 30); g.lineTo(13, 38); g.stroke();
-  g.fillStyle = '#e8673c'; g.fillRect(-6, 58, 26, 8); g.strokeRect(-6, 58, 26, 8);
-  g.restore();
-}
 
 function drawWindsock() {
   const x = W / 2, y = G.hudY;
@@ -811,5 +789,6 @@ function frame(now) {
   lastT = now;
   if (G.mode !== 'paused') update(dt);
   render();
+  Post.frame(now / 1000 % 1000, dt);
   requestAnimationFrame(frame);
 }

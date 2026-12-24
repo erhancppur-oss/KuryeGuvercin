@@ -33,8 +33,13 @@ const UI = (() => {
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t); });
     document.querySelectorAll('[data-lang] button').forEach((b) => b.classList.toggle('on', b.dataset.l === save.lang));
     $('logo1').textContent = T('title1'); $('logo2').textContent = T('title2');
-    refreshToggles(); refreshMenu(); updateHud();
+    refreshToggles(); refreshMenu(); refreshAds(); updateHud();
     if (!$('shop').classList.contains('hidden')) renderShop();
+  }
+  function refreshAds() {
+    const own = NoAds.owned();
+    $('bNoAds').textContent = NoAds.label(); $('bNoAds').classList.toggle('hidden', own); $('sNoAds').textContent = own ? NoAds.short() : NoAds.label();
+    document.querySelectorAll('[data-t="watchAd"]').forEach((e) => e.classList.toggle('hidden', own));
   }
   function refreshToggles() {
     document.querySelectorAll('[data-tog]').forEach((b) => {
@@ -110,7 +115,7 @@ const UI = (() => {
     $('cAcc').textContent = Math.round(acc * 100) + '%';
     $('cCoins').textContent = G.coinsLevel;
     $('cBest').classList.toggle('hidden', !newBest);
-    $('cDouble').classList.toggle('hidden', !AND || G.coinsLevel <= 0);
+    $('cDouble').classList.toggle('hidden', !AND || G.coinsLevel <= 0); refreshAds();
     $('cDouble').disabled = false;
     hud(false); show('clear');
   }
@@ -119,10 +124,11 @@ const UI = (() => {
     $('oScore').textContent = G.score;
     $('oCoins').textContent = G.coinsLevel;
     $('oBest').classList.toggle('hidden', !newBest);
-    $('oCont').classList.toggle('hidden', !AND || G.continued);
+    $('oCont').classList.toggle('hidden', !AND || G.continued); refreshAds();
     hud(false); show('over');
   }
   function watchAd(kind) {
+    if (NoAds.owned()) { rewardFor = kind; window.__onReward(true); return; }   // bought once: rewards need no video
     if (!hasRewarded()) { toast(T('adFail')); return; }
     rewardFor = kind;
     AND.showRewarded();
@@ -205,6 +211,8 @@ const UI = (() => {
     click('bPlay', () => { hideAll(); startLevel(menuLevel, false); });
     click('bShop', () => { previewItem = null; show('shop'); renderShop(); });
     click('shBack', () => { show('menu'); refreshMenu(); });
+    click('bNoAds', () => NoAds.open());
+    click('sNoAds', () => NoAds.open());
     click('mSet', () => { show('settings'); $('sPrivacy').classList.toggle('hidden', !(AND && AND.privacyRequired && AND.privacyRequired())); });
     click('sBack', () => show('menu'));
     click('sPrivacy', () => { if (AND) AND.showPrivacy(); });
@@ -235,6 +243,7 @@ const UI = (() => {
 
   /* Android back button: returns true when handled */
   window.__back = () => {
+    if (NoAds.isOpen) { NoAds.close(); return true; }
     if (G.mode === 'play' || G.mode === 'intro') { pause(); return true; }
     if (G.mode === 'paused') { resume(); return true; }
     if (!$('shop').classList.contains('hidden') || !$('settings').classList.contains('hidden')) { show('menu'); refreshMenu(); return true; }
@@ -245,6 +254,8 @@ const UI = (() => {
   window.__onResume = () => { Snd.resume(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) window.__onPause(); else window.__onResume(); });
 
+  NoAds.setLang(() => save.lang);
+  NoAds.onChange((own) => { refreshAds(); if (own) setBanner(false); });
   return { bind, applyLang, toMenu, hud, updateHud, bumpCombo, showClear, showOver, toast };
 })();
 
@@ -264,8 +275,12 @@ function relayout() {
 resizeHooks.push(relayout);
 
 /* ---------------- boot ---------------- */
-resize();
-UI.bind();
-UI.applyLang();
-UI.toMenu();
-requestAnimationFrame(frame);
+(async function boot() {
+  await Img.load(ART);
+  resize();
+  Post.init(cv, { bloom: .22, thr: .8, sat: 1.08, vig: .22, grain: .014 });
+  UI.bind();
+  UI.applyLang();
+  UI.toMenu();
+  requestAnimationFrame(frame);
+})();

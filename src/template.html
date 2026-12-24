@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2238; font-family: 'Trebuchet MS', 'Segoe UI', Roboto, Arial, sans-serif; color: #fff; touch-action: none; overscroll-behavior: none; }
-  #game { position: fixed; inset: 0; display: block; touch-action: none; }
+  #game { position: fixed; top:0;right:0;bottom:0;left:0; display: block; touch-action: none; }
   .hidden { display: none !important; }
   button { font-family: inherit; cursor: pointer; border: none; color: inherit; touch-action: manipulation; }
   :root { --ink: #2a2238; --cream: #fff6e6; --terra: #e8673c; --gold: #ffc93c; --teal: #2fa59b; --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
@@ -40,7 +40,7 @@
   .iconbtn:active { transform: translateY(2px) scale(.95); box-shadow: 0 2px 0 rgba(0,0,0,.3); }
 
   /* ---------- screens ---------- */
-  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(84px + var(--sab)) calc(16px + var(--sal)); background: radial-gradient(ellipse at center, rgba(42,34,56,.35), rgba(42,34,56,.82)); overflow-y: auto; }
+  .screen { position: fixed; top:0;right:0;bottom:0;left:0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(84px + var(--sab)) calc(16px + var(--sal)); background: radial-gradient(ellipse at center, rgba(42,34,56,.35), rgba(42,34,56,.82)); overflow-y: auto; }
   .screen.light { background: linear-gradient(180deg, rgba(42,34,56,.0) 0%, rgba(42,34,56,.15) 40%, rgba(42,34,56,.7) 100%); justify-content: flex-end; }
   .card { width: min(400px, 100%); background: var(--cream); color: var(--ink); border-radius: 26px; border: 4px solid var(--ink); box-shadow: 0 9px 0 var(--ink); padding: 18px 16px; text-align: center; animation: slideIn .35s cubic-bezier(.3,1.5,.5,1); }
   .card h2 { margin: 0 0 4px; font-size: 30px; font-weight: 900; color: var(--terra); letter-spacing: .5px; }
@@ -109,6 +109,8 @@
 
   #toast { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); background: rgba(42,34,56,.92); border: 3px solid #fff6e6; padding: 10px 18px; border-radius: 16px; font-weight: 900; font-size: 17px; pointer-events: none; transition: opacity .3s; opacity: 0; z-index: 50; text-align: center; }
   #toast.show { opacity: 1; }
+  .screen::-webkit-scrollbar { display: none; }
+  #bNoAds { font-size: clamp(12px, 3.9vw, 16px); padding: 8px 8px; margin-top: 9px; }
 </style>
 </head>
 <body>
@@ -141,6 +143,7 @@
     <div id="lvlPick"><button id="lvPrev">‹</button><div class="lv"><b id="lvNum"></b><small id="lvName"></small></div><button id="lvNext">›</button></div>
     <button class="btn terra" id="bPlay" data-t="play"></button>
     <button class="btn" id="bShop"><span data-t="shop"></span></button>
+    <button class="btn white" id="bNoAds"></button>
     <div id="menuStats"><span>🏆 <b id="mBest">0</b></span><span><i class="stamp"></i><b id="mCoins">0</b></span></div>
   </div>
 </div>
@@ -164,6 +167,7 @@
     <div class="setrow"><span data-t="language"></span><div class="lang" data-lang><button data-l="tr">TR</button><button data-l="en">EN</button></div></div>
     <div class="setrow"><span data-t="sound"></span><button class="tog" data-tog="mute"></button></div>
     <div class="setrow"><span data-t="vibration"></span><button class="tog" data-tog="vib"></button></div>
+    <button class="btn white" id="sNoAds"></button>
     <button class="btn white hidden" id="sPrivacy" data-t="privacy"></button>
     <button class="btn" id="sBack" data-t="back"></button>
   </div>
